@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angkor Wat Slide Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            background-image: url('https://www.mingliangtravel.com/wp-content/uploads/2016/10/Angkor_Wat.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        
+        .container {
+            position: relative;
+            width: 400px;
+            height: 500px;
+        }
+        
+        .form-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform: rotateY(0deg) rotateX(0deg) scale(1);
+            z-index: 2;
+        }
+        
+        .form-container.sign-in {
+            transform: rotateY(0deg) rotateX(0deg) scale(1);
+            z-index: 2;
+        }
+        
+        .form-container.sign-up {
+            transform: rotateY(180deg) rotateX(30deg) scale(0.8);
+            z-index: 1;
+        }
+        
+        .container.active .form-container.sign-in {
+            transform: rotateY(-180deg) rotateX(-30deg) scale(0.8);
+        }
+        
+        .container.active .form-container.sign-up {
+            transform: rotateY(0deg) rotateX(0deg) scale(1);
+            z-index: 3;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: #f5f5dc; 
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            color: #f5f5dc;
+            font-size: 1rem;
+            transition: 0.5s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .input-group input::placeholder {
+            color: rgba(245, 245, 220, 0.6);
+        }
+        
+        .input-group input:focus {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #fff;
+            color: #8B4513; 
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: 0.5s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            background: #8B4513;
+            color: #fff;
+            transform: translateY(-5px);
+        }
+        
+        .links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .links a {
+            color: #f5f5dc; 
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .links a:hover {
+            color: #ffdab9;
+            text-decoration: underline;
+        }
+        
+        .toggle-container {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            text-align: center;
+        }
+        
+        .toggle-btn {
+            padding: 10px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #f5f5dc; 
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: 0.5s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .floating-element {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+        
+        /* Success message styling */
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 1000;
+            color: #8B4513;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .success-message button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    
+    <div class="container">
+        <div class="form-container sign-in">
+            <form id="login-form">
+                <h2>Login</h2>
+                
+                <div class="input-group">
+                    <input type="text" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+                <div class="links">
+                    <a href="forgot-password.html">Forgot Password?</a>
+                    <a href="#" id="sign-up-btn">Sign Up</a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="form-container sign-up">
+            <form id="register-form">
+                <h2>Create Account</h2>
+                <div class="input-group">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn">Register</button>
+                <div class="links">
+                    <a href="#" id="sign-in-btn">Already have an account?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="toggle-container">
+        <button class="toggle-btn" id="toggle-mode">Switch to Sign Up</button>
+    </div>
+
+    <div class="success-message" id="success-message">
+        <h3>Login Successful!</h3>
+        <p>You are being redirected to our shop.</p>
+        <button id="redirect-btn">Go to Shop Now</button>
+    </div>
+
+    <script>
+        const container = document.querySelector('.container');
+        const signUpBtn = document.getElementById('sign-up-btn');
+        const signInBtn = document.getElementById('sign-in-btn');
+        const toggleBtn = document.getElementById('toggle-mode');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const successMessage = document.getElementById('success-message');
+        const redirectBtn = document.getElementById('redirect-btn');
+        let isSignUpActive = false;
+
+        // Form submission handlers
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Show success message
+            successMessage.style.display = 'block';
+        });
+
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Show success message
+            successMessage.style.display = 'block';
+        });
+
+        // Redirect to shop page
+        redirectBtn.addEventListener('click', function() {
+            window.location.href = 'shop.html';
+        });
+
+        // Toggle between sign in and sign up
+        signUpBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            container.classList.add('active');
+            isSignUpActive = true;
+            toggleBtn.textContent = 'Switch to Sign In';
+        });
+
+        signInBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            container.classList.remove('active');
+            isSignUpActive = false;
+            toggleBtn.textContent = 'Switch to Sign Up';
+        });
+
+        toggleBtn.addEventListener('click', () => {
+            if (isSignUpActive) {
+                container.classList.remove('active');
+                isSignUpActive = false;
+                toggleBtn.textContent = 'Switch to Sign Up';
+            } else {
+                container.classList.add('active');
+                isSignUpActive = true;
+                toggleBtn.textContent = 'Switch to Sign In';
+            }
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            
+            const form = document.querySelector('.form-container.sign-in');
+            if (form) {
+                form.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            }
+            // Automatic redirect after 2 seconds
+loginForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    setTimeout(function() {
+        window.location.href = 'shop.html';
+    }, 2000);
+});
+        });
+    </script>
+</body>
+</html>

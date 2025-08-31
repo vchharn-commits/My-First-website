@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Traditional Khmer Outfits Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: url('https://www.mingliangtravel.com/wp-content/uploads/2016/10/Angkor_Wat.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #f5f5dc;
+        }
+        
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            min-height: 100vh;
+            width: 100%;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(139, 69, 19, 0.8);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f5f5dc;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #f5f5dc;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        
+        nav a:hover {
+            color: #ffdab9;
+            text-decoration: underline;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #8B4513;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+        
+        .contact-button, .logout-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: #f5f5dc;
+            border: 1px solid #f5f5dc;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .contact-button:hover, .logout-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .about-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            color: #f5f5dc;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .about-text {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .about-text h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ffdab9;
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .about-image {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .mission-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        .mission-section h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: #ffdab9;
+        }
+        
+        .mission-section p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .values-section {
+            margin-bottom: 50px;
+        }
+        
+        .values-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #ffdab9;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .value-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ffdab9;
+        }
+        
+        .value-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #f5f5dc;
+        }
+        
+        .value-card p {
+            color: rgba(245, 245, 220, 0.8);
+            line-height: 1.6;
+        }
+        
+        .contact-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        .contact-section h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: #ffdab9;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            padding: 20px;
+            background: rgba(139, 69, 19, 0.3);
+            border-radius: 10px;
+        }
+        
+        .contact-item h3 {
+            margin-bottom: 10px;
+            color: #ffdab9;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            text-align: left;
+        }
+        
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(245, 245, 220, 0.3);
+            border-radius: 8px;
+            color: #f5f5dc;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background: #6b3a10;
+            transform: scale(1.05);
+        }
+        
+        .floating-element {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 70%;
+            right: 5%;
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 10%;
+            left: 20%;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(139, 69, 19, 0.8);
+            border-radius: 15px;
+            margin-top: 50px;
+            backdrop-filter: blur(10px);
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .header-right {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-button, .logout-button {
+                padding: 5px 10px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    
+    <div class="overlay">
+        <header>
+            <div class="logo">Khmer Traditions</div>
+            <nav>
+                <ul>
+                    <li><a href="place.html">Place</a></li>
+                    <li><a href="Big shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    
+                </ul>
+            </nav>
+            <div class="header-right">
+                <div class="cart-icon" id="cartIcon">
+                    🛒 <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <a href="#" class="contact-button">Contact Us</a>
+                <a href="Login.html" class="logout-button">Log out</a>
+            </div>
+        </header>
+        
+        <div class="about-container">
+            <h1 class="about-title">About Khmer Traditions</h1>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>Khmer Traditions was founded in 2010 with a mission to preserve and promote the rich cultural heritage of Cambodia through its traditional clothing and accessories. Our journey began in a small workshop in Phnom Penh, where local artisans crafted beautiful garments using techniques passed down through generations.</p>
+                    <p>Today, we work with skilled artisans from across Cambodia, supporting traditional craftsmanship while bringing these beautiful pieces to a global audience. Each item in our collection tells a story of Khmer history, artistry, and cultural pride.</p>
+                    <p>We are committed to ethical production practices, fair wages for our artisans, and preserving the environment through sustainable materials and processes.</p>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://i.pinimg.com/736x/58/9f/aa/589faa90ad94e8152630c6f2d9675e8d.jpg" alt="Khmer Artisans at Work">
+                </div>
+            </div>
+            
+            <div class="mission-section">
+                <h2>Our Mission</h2>
+                <p>To preserve and promote traditional Khmer craftsmanship while creating sustainable livelihoods for Cambodian artisans. We strive to make authentic Khmer cultural products accessible to people around the world, fostering appreciation for Cambodia's rich heritage and supporting the continuation of traditional arts for future generations.</p>
+            </div>
+            
+            <div class="values-section">
+                <h2>Our Values</h2>
+                
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">🌿</div>
+                        <h3>Cultural Preservation</h3>
+                        <p>We are dedicated to preserving traditional Khmer craftsmanship and ensuring these ancient techniques are passed down to future generations.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">🤝</div>
+                        <h3>Artisan Support</h3>
+                        <p>We provide fair wages and sustainable livelihoods for Cambodian artisans, respecting their skills and supporting their communities.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">🌎</div>
+                        <h3>Sustainability</h3>
+                        <p>We use eco-friendly materials and processes whenever possible, minimizing our environmental impact and promoting sustainable practices.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-section">
+                <h2>Contact Us</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>Address</h3>
+                        <p>123 Traditional Street, Phnom Penh, Cambodia</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>Email</h3>
+                        <p>info@khmertraditions.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>Phone</h3>
+                        <p>+855 123 456 789</p>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" placeholder="Type your message here"></textarea>
+                    </div>
+                    <button class="submit-btn">Send Message</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2025 Khmer Traditions. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple cart count functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.getElementById('cartIcon');
+            const cartCount = document.getElementById('cartCount');
+            const contactBtn = document.querySelector('.contact-button');
+            
+            // Check if there's a cart count in localStorage
+            const savedCount = localStorage.getItem('cartCount');
+            if (savedCount) {
+                cartCount.textContent = savedCount;
+            }
+            
+            cartIcon.addEventListener('click', () => {
+                alert('Redirecting to shopping cart...');
+                window.location.href = 'Big shop.html';
+            });
+            
+            // Scroll to contact section when contact button is clicked
+            contactBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector('.contact-section').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            });
+            
+            // Form submission (basic example)
+            const contactForm = document.querySelector('.contact-form');
+            const submitBtn = document.querySelector('.submit-btn');
+            
+            submitBtn.addEventListener('click', () => {
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                if (name && email && message) {
+                    alert('Thank you for your message! We will get back to you soon.');
+                    document.getElementById('name').value = '';
+                    document.getElementById('email').value = '';
+                    document.getElementById('message').value = '';
+                } else {
+                    alert('Please fill in all fields.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

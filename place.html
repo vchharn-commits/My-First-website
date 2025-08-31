@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultural Places - Khmer Traditions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: url('https://www.mingliangtravel.com/wp-content/uploads/2016/10/Angkor_Wat.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #f5f5dc;
+        }
+        
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            min-height: 100vh;
+            width: 100%;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(139, 69, 19, 0.8);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f5f5dc;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #f5f5dc;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: #8B4513;
+            background: #ffdab9;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #8B4513;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+        
+        .logout-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: #f5f5dc;
+            border: 1px solid #f5f5dc;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .logout-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .page-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            color: #ffd700;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 50px;
+            color: #f5f5dc;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .place-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.5s, box-shadow 0.5s;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .place-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .place-image-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .place-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .place-card:hover .place-image {
+            transform: scale(1.05);
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #8B4513, #a86e3d, #8B4513);
+            color: #ffd700;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .place-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .place-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+        
+        .place-description {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            color: rgba(245, 245, 220, 0.9);
+            flex-grow: 1;
+            line-height: 1.6;
+        }
+        
+        .place-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffdab9;
+            margin-bottom: 15px;
+        }
+        
+        .read-more {
+            align-self: flex-start;
+            padding: 10px 20px;
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            border: 1px solid #ffd700;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        
+        .read-more:hover {
+            background: rgba(255, 215, 0, 0.4);
+        }
+        
+        .cultural-section {
+            background: rgba(139, 69, 19, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .cultural-section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #ffd700;
+        }
+        
+        .cultural-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .floating-element {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 70%;
+            right: 5%;
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 10%;
+            left: 20%;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(139, 69, 19, 0.8);
+            border-radius: 15px;
+            margin-top: 50px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .map-section {
+            margin: 60px 0;
+        }
+        
+        .map-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #ffd700;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .map-container {
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+        }
+        
+        .map-info-window {
+            padding: 10px;
+            max-width: 250px;
+        }
+        
+        .map-info-window h3 {
+            color: #8B4513;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .map-info-window p {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .map-info-window img {
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .header-right {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .places-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .map-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    
+    <div class="overlay">
+        <header>
+            <div class="logo">Khmer Traditions</div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Place</a></li>
+                    <li><a href="Big shop.html">Shop</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-right">
+                <div class="cart-icon" id="cartIcon">
+                    🛒 <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <a href="Login.html" class="logout-button">Log out</a>
+            </div>
+        </header>
+        
+        <div class="page-container">
+            <h1 class="page-title">Discover Cambodia's Cultural Heritage</h1>
+            <p class="page-subtitle">Explore the magnificent temples, historical sites, and cultural landmarks that define the rich heritage of the Khmer civilization.</p>
+            
+            <div class="places-grid">
+                <!-- Place 1 -->
+                <div class="place-card" data-place="angkor-wat">
+                    <div class="place-image-container">
+                        <img src="https://lp-cms-production.imgix.net/2025-01/Cambodia-Angkor-Wat-Waj-shutterstockRF312461543-crop.jpg?auto=format,compress&q=72&w=1440&h=810&fit=crop" alt="Angkor Wat" class="place-image">
+                    </div>
+                    <div class="place-info">
+                        <h3 class="place-title">Angkor Wat</h3>
+                        <p class="place-description">The largest religious monument in the world, originally constructed as a Hindu temple dedicated to Vishnu, gradually transforming into a Buddhist temple.</p>
+                        <div class="place-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Siem Reap, Cambodia</span>
+                        </div>
+                        <a href="#" class="read-more">Explore</a>
+                    </div>
+                </div>
+                
+                <!-- Place 2 -->
+                <div class="place-card" data-place="bayon-temple">
+                    <div class="place-image-container">
+                        <img src="https://smarthistory.org/wp-content/uploads/2021/05/Prasat_Bayon_2014-scaled.jpg" alt="Bayon Temple" class="place-image">
+                    </div>
+                    <div class="place-info">
+                        <h3 class="place-title">Bayon Temple</h3>
+                        <p class="place-description">Known for its massive stone faces smiling serenely, the Bayon temple is the centerpiece of the ancient city of Angkor Thom.</p>
+                        <div class="place-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Angkor Thom, Cambodia</span>
+                        </div>
+                        <a href="#" class="read-more">Explore</a>
+                    </div>
+                </div>
+                
+                <!-- Place 3 -->
+                <div class="place-card" data-place="ta-prohm">
+                    <div class="place-image-container">
+                        <img src="https://www.asiakingtravel.com/images/thumbs/2023/12/7460/banner_1900x700xcrop.webp" alt="Ta Prohm" class="place-image">
+                    </div>
+                    <div class="place-info">
+                        <h3 class="place-title">Ta Prohm</h3>
+                        <p class="place-description">Famous for the massive trees growing out of its ruins, this temple has been left largely as it was found, creating a haunting and photogenic scene.</p>
+                        <div class="place-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Angkor Archaeological Park</span>
+                        </div>
+                        <a href="#" class="read-more">Explore</a>
+                    </div>
+                </div>
+                
+                <!-- Place 4 -->
+                <div class="place-card" data-place="banteay-srei">
+                    <div class="place-image-container">
+                        <img src="https://www.siemreap.net/wp-content/uploads/2016/08/banteay-srei-temple.jpg" alt="Banteay Srei" class="place-image">
+                    </div>
+                    <div class="place-info">
+                        <h3 class="place-title">Banteay Srei</h3>
+                        <p class="place-description">Known as the "Citadel of Women," this 10th-century temple is celebrated for its intricate carvings and pink sandstone construction.</p>
+                        <div class="place-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Near Siem Reap, Cambodia</span>
+                        </div>
+                        <a href="#" class="read-more">Explore</a>
+                    </div>
+                </div>
+                
+                <!-- Place 5 -->
+                <div class="place-card" data-place="royal-palace">
+                    <div class="place-image-container">
+                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/e4/ce/b1/20171006-093816-01-largejpg.jpg?w=900&h=-1&s=1" alt="Royal Palace" class="place-image">
+                    </div>
+                    <div class="place-info">
+                        <h3 class="place-title">Royal Palace</h3>
+                        <p class="place-description">A complex of buildings in Phnom Penh that serves as the royal residence of the King of Cambodia, featuring classic Khmer architecture.</p>
+                        <div class="place-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Phnom Penh, Cambodia</span>
+                        </div>
+                        <a href="#" class="read-more">Explore</a>
+                    </div>
+                </div>
+                
+                <!-- Place 6 -->
+                <div class="place-card" data-place="tonle-sap">
+                    <div class="place-image-container">
+                        <img src="https://d20knvk822eu5a.cloudfront.net/s3fs-public-optimized/2024-01/2023%20Aqua%20Mekong-491.1.jpg.webp" alt="Tonlé Sap Lake" class="place-image">
+                    </div>
+                    <div class="place-info">
+                        <h3 class="place-title">Tonlé Sap Lake</h3>
+                        <p class="place-description">The largest freshwater lake in Southeast Asia, supporting floating villages and an incredible ecosystem that changes with the seasons.</p>
+                        <div class="place-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Central Cambodia</span>
+                        </div>
+                        <a href="#" class="read-more">Explore</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-section">
+                <h2 class="map-title">Explore Cambodia's Cultural Sites</h2>
+                <div class="map-container">
+                    <div id="map"></div>
+                </div>
+            </div>
+            
+            <div class="cultural-section">
+                <h2>Cambodia's Cultural Heritage</h2>
+                <p>Cambodia's rich cultural heritage is deeply intertwined with its ancient temples and historical sites. The Khmer Empire, which dominated Southeast Asia from the 9th to 15th centuries, left behind an incredible architectural legacy that continues to awe visitors today.</p>
+                <p>These sites are not just tourist attractions but living monuments that represent the spiritual and artistic achievements of the Khmer people. From the magnificent Angkor Wat to the intricate carvings of Banteay Srei, each temple tells a story of devotion, artistry, and engineering prowess.</p>
+                <p>Today, these cultural treasures are protected as UNESCO World Heritage Sites and continue to be places of worship and pilgrimage for Cambodians, maintaining the spiritual connection between past and present.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2025 Khmer Traditions. All rights reserved.</p>
+            <p>Preserving the beauty of Cambodian culture and heritage</p>
+        </footer>
+    </div>
+
+    <!-- Google Maps API -->
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC5BWeY5jSJ3bQeS4W2xQlL_1lzVqVZ7X8&callback=initMap"></script>
+    
+    <script>
+        // Simple cart count functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.getElementById('cartIcon');
+            const cartCount = document.getElementById('cartCount');
+            
+            // Set initial cart count
+            cartCount.textContent = '0';
+            
+            cartIcon.addEventListener('click', () => {
+                alert('Redirecting to your shopping cart');
+            });
+
+            // Fix images that might not load properly
+            const images = document.querySelectorAll('.place-image');
+            images.forEach(img => {
+                img.onerror = function() {
+                    this.style.display = 'none';
+                    this.parentElement.innerHTML = `
+                        <div class="image-placeholder">
+                            <i class="fas fa-image" style="font-size: 2.5rem; margin-bottom: 10px;"></i><br>
+                            Image Not Available<br>
+                            <small>Click to try again</small>
+                        </div>
+                    `;
+                    this.parentElement.onclick = function() {
+                        const src = this.querySelector('img')?.src || '';
+                        if (src) {
+                            this.innerHTML = `<img src="${src}" alt="Place image" class="place-image" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'image-placeholder\'><i class=\'fas fa-exclamation-triangle\'></i><br>Image Failed to Load</div>';"">`;
+                        }
+                    };
+                };
+            });
+
+            // Add click event to place cards
+            const placeCards = document.querySelectorAll('.place-card');
+            placeCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const placeId = this.getAttribute('data-place');
+                    const place = placesData.find(p => p.id === placeId);
+                    if (place && window.map && window.markers[placeId]) {
+                        map.panTo(markers[placeId].getPosition());
+                        map.setZoom(14);
+                        // Open the info window for this marker
+                        if (window.infoWindow) {
+                            infoWindow.close();
+                        }
+                        infoWindow.setContent(createInfoWindowContent(place));
+                        infoWindow.open(map, markers[placeId]);
+                    }
+                });
+            });
+        });
+
+        // Places data
+        const placesData = [
+            {
+                id: 'angkor-wat',
+                name: 'Angkor Wat',
+                position: { lat: 13.4125, lng: 103.8670 },
+                description: 'The largest religious monument in the world, originally constructed as a Hindu temple.',
+                image: 'https://lp-cms-production.imgix.net/2025-01/Cambodia-Angkor-Wat-Waj-shutterstockRF312461543-crop.jpg?auto=format,compress&q=72&w=1440&h=810&fit=crop'
+            },
+            {
+                id: 'bayon-temple',
+                name: 'Bayon Temple',
+                position: { lat: 13.4413, lng: 103.8592 },
+                description: 'Famous for its massive stone faces smiling serenely at visitors.',
+                image: 'https://smarthistory.org/wp-content/uploads/2021/05/Prasat_Bayon_2014-scaled.jpg'
+            },
+            {
+                id: 'ta-prohm',
+                name: 'Ta Prohm',
+                position: { lat: 13.4355, lng: 103.8894 },
+                description: 'Known for the massive trees growing out of its ruins.',
+                image: 'https://www.asiakingtravel.com/images/thumbs/2023/12/7460/banner_1900x700xcrop.webp'
+            },
+            {
+                id: 'banteay-srei',
+                name: 'Banteay Srei',
+                position: { lat: 13.5989, lng: 103.9628 },
+                description: 'Celebrated for its intricate carvings and pink sandstone construction.',
+                image: 'https://www.siemreap.net/wp-content/uploads/2016/08/banteay-srei-temple.jpg'
+            },
+            {
+                id: 'royal-palace',
+                name: 'Royal Palace',
+                position: { lat: 11.5622, lng: 104.9300 },
+                description: 'Serves as the royal residence of the King of Cambodia.',
+                image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/e4/ce/b1/20171006-093816-01-largejpg.jpg?w=900&h=-1&s=1'
+            },
+            {
+                id: 'tonle-sap',
+                name: 'Tonlé Sap Lake',
+                position: { lat: 12.8856, lng: 104.0879 },
+                description: 'The largest freshwater lake in Southeast Asia.',
+                image: 'https://d20knvk822eu5a.cloudfront.net/s3fs-public-optimized/2024-01/2023%20Aqua%20Mekong-491.1.jpg.webp'
+            }
+        ];
+
+        // Global variables for map
+        let map;
+        let markers = {};
+        let infoWindow;
+
+        // Initialize Google Map
+        function initMap() {
+            // Create a new map centered on Cambodia
+            map = new google.maps.Map(document.getElementById('map'), {
+                zoom: 7,
+                center: { lat: 12.5657, lng: 104.9910 }, // Center of Cambodia
+                mapTypeId: google.maps.MapTypeId.HYBRID,
+                styles: [
+                    {
+                        featureType: 'all',
+                        elementType: 'labels.text.fill',
+                        stylers: [{ color: '#f5f5dc' }]
+                    },
+                    {
+                        featureType: 'all',
+                        elementType: 'labels.text.stroke',
+                        stylers: [{ color: '#000000' }, { visibility: 'on' }]
+                    }
+                ]
+            });
+
+            // Create info window
+            infoWindow = new google.maps.InfoWindow();
+
+            // Add markers for each place
+            placesData.forEach(place => {
+                const marker = new google.maps.Marker({
+                    position: place.position,
+                    map: map,
+                    title: place.name,
+                    icon: {
+                        url: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png'
+                    }
+                });
+
+                // Store marker reference
+                markers[place.id] = marker;
+
+                // Add click listener to marker
+                marker.addListener('click', () => {
+                    infoWindow.setContent(createInfoWindowContent(place));
+                    infoWindow.open(map, marker);
+                });
+            });
+        }
+
+        // Create info window content
+        function createInfoWindowContent(place) {
+            return `
+                <div class="map-info-window">
+                    <h3>${place.name}</h3>
+                    <p>${place.description}</p>
+                    <img src="${place.image}" alt="${place.name}">
+                </div>
+            `;
+        }
+
+        // Handle Google Maps API loading error
+        window.gm_authFailure = function() {
+            document.getElementById('map').innerHTML = `
+                <div style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #f5f5dc; text-align: center; padding: 20px;">
+                    <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                    <h3>Map Loading Failed</h3>
+                    <p>Unable to load Google Maps. Please check your internet connection.</p>
+                </div>
+            `;
+        };
+    </script>
+</body>
+</html>

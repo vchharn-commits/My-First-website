@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Artisans - Khmer Heritage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: url('https://www.mingliangtravel.com/wp-content/uploads/2016/10/Angkor_Wat.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #f5f5dc;
+        }
+        
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            min-height: 100vh;
+            width: 100%;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(139, 69, 19, 0.8);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f5f5dc;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2.2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #f5f5dc;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: #ffdab9;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 5px 15px;
+        }
+        
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: #f5f5dc;
+            padding: 8px;
+            width: 180px;
+            outline: none;
+        }
+        
+        .search-bar input::placeholder {
+            color: rgba(245, 245, 220, 0.7);
+        }
+        
+        .search-bar button {
+            background: transparent;
+            border: none;
+            color: #f5f5dc;
+            cursor: pointer;
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #8B4513;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .user-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: #f5f5dc;
+            border: 1px solid #f5f5dc;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .user-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .artisans-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .page-title {
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            color: #f5f5dc;
+            margin-bottom: 15px;
+        }
+        
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: rgba(245, 245, 220, 0.8);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .artisans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .artisan-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.5s, box-shadow 0.5s;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .artisan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .artisan-image-container {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0, 0, 0, 0.1); /* Added background for better image display */
+        }
+        
+        .artisan-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s;
+        }
+        
+        .artisan-card:hover .artisan-image {
+            transform: scale(1.05);
+        }
+        
+        .artisan-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .artisan-name {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: #f5f5dc;
+        }
+        
+        .artisan-location {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: rgba(245, 245, 220, 0.8);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .artisan-specialty {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #ffdab9;
+            font-style: italic;
+        }
+        
+        .artisan-description {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            color: rgba(245, 245, 220, 0.8);
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .artisan-products {
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+        
+        .products-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #f5f5dc;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .product-mini {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        
+        .product-mini:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .product-mini-image {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+        
+        .product-mini-name {
+            font-size: 0.85rem;
+            color: rgba(245, 245, 220, 0.9);
+        }
+        
+        .view-work-btn {
+            width: 100%;
+            padding: 12px;
+            background: rgba(139, 69, 19, 0.8);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.5s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .view-work-btn:hover {
+            background: rgba(139, 69, 19, 1);
+        }
+        
+        .floating-element {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 70%;
+            right: 5%;
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 10%;
+            left: 20%;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+        
+        footer {
+            padding: 50px 0 30px;
+            background: rgba(139, 69, 19, 0.8);
+            border-radius: 15px;
+            margin-top: 50px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding: 0 20px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #f5f5dc;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: rgba(245, 245, 220, 0.8);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #ffdab9;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            font-size: 1.5rem;
+            padding: 0;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-form input {
+            flex-grow: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+        
+        .newsletter-form button {
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(245, 245, 220, 0.3);
+            color: rgba(245, 245, 220, 0.7);
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: rgba(139, 69, 19, 0.9);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        @media (max-width: 992px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .header-right {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+            
+            .search-bar {
+                width: 100%;
+            }
+            
+            .search-bar input {
+                width: 100%;
+            }
+            
+            .user-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .artisans-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.7rem;
+            }
+            
+            .artisan-image-container {
+                height: 250px;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    
+    <div class="overlay">
+        <header>
+            <div class="logo">
+                <i class="fas fa-ankh"></i>
+                <span>Khmer Heritage</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="Shop.html">Home</a></li>
+                    <li><a href="Shop.html">Shop</a></li>
+                    <li><a href="#">Collections</a></li>
+                    <li><a href="artisan.html" class="active">Artisans</a></li>
+                    <li><a href="About.html">About</a></li>
+                </ul>
+            </nav>
+            <div class="header-right">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search artisans...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <div class="user-actions">
+                    <a href="#" class="user-button"><i class="fas fa-user"></i> Account</a>
+                    <a href="Login.html" class="user-button"><i class="fas fa-sign-out-alt"></i> Log out</a>
+                </div>
+            </div>
+        </header>
+        
+        <div class="artisans-container">
+            <div class="page-header">
+                <h1 class="page-title">Meet Our Artisans</h1>
+                <p class="page-subtitle">Discover the talented craftspeople behind our beautiful Khmer traditional products. Each artisan brings generations of skill and cultural heritage to their work.</p>
+            </div>
+            
+            <div class="artisans-grid">
+                <!-- Artisan 1 -->
+                <div class="artisan-card">
+                    <div class="artisan-image-container">
+                        <img src="https://artisansangkor.com/wp-content/uploads/2024/01/artisans-angkor-silk-weaver.webp" alt="Sokhom Chen - Silk Weaver" class="artisan-image">
+                    </div>
+                    <div class="artisan-info">
+                        <h3 class="artisan-name">Sokhom Chen</h3>
+                        <p class="artisan-location"><i class="fas fa-map-marker-alt"></i> Siem Reap, Cambodia</p>
+                        <p class="artisan-specialty">Specializes in: Silk Weaving</p>
+                        <p class="artisan-description">Sokhom comes from a long line of silk weavers and has been practicing this traditional craft for over 25 years. Her work features intricate patterns inspired by Angkor Wat's bas-reliefs.</p>
+                        
+                        <div class="artisan-products">
+                            <h4 class="products-title">Featured Products</h4>
+                            <div class="products-grid">
+                                <div class="product-mini">
+                                    <img src="https://i.pinimg.com/736x/05/17/1a/05171a8956420165c3cf1aa49952c1b3.jpg" alt="Apsara Silk Dress" class="product-mini-image">
+                                    <span class="product-mini-name">Apsara Dress</span>
+                                </div>
+                                <div class="product-mini">
+                                    <img src="https://i.pinimg.com/736x/4e/1f/f3/4e1ff3b4173d1fb4c0c7c0eef973d6de.jpg" alt="Silk Scarf" class="product-mini-image">
+                                    <span class="product-mini-name">Silk Scarf</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="view-work-btn">
+                            <i class="fas fa-eye"></i> View Artisan's Work
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Artisan 2 -->
+                <div class="artisan-card">
+                    <div class="artisan-image-container">
+                        <img src="https://artisansangkor.com/wp-content/uploads/2024/01/artisans-angkor-visit-us-d.jpg" alt="Vannak Lim - Silver Crafter" class="artisan-image">
+                    </div>
+                    <div class="artisan-info">
+                        <h3 class="artisan-name">Vannak Lim</h3>
+                        <p class="artisan-location"><i class="fas fa-map-marker-alt"></i> Phnom Penh, Cambodia</p>
+                        <p class="artisan-specialty">Specializes in: Silver Crafting</p>
+                        <p class="artisan-description">Vannak is a master silversmith who creates exquisite jewelry inspired by Khmer heritage. His techniques have been passed down through three generations of his family.</p>
+                        
+                        <div class="artisan-products">
+                            <h4 class="products-title">Featured Products</h4>
+                            <div class="products-grid">
+                                <div class="product-mini">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGDcX9U6oUZ_lMsBe8_9Wui0X-uVleMi4M3A&s" alt="Silver Bracelet" class="product-mini-image">
+                                    <span class="product-mini-name">Silver Bracelet</span>
+                                </div>
+                                <div class="product-mini">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-aMfx1Qg54FQqhtjIxqy0kmkaJtQ9HLeCu_BcJJOnrEgn2Mg1b90vLhHxyyeWeb8bNIE&usqp=CAU" alt="Earrings" class="product-mini-image">
+                                    <span class="product-mini-name">Traditional Earrings</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="view-work-btn">
+                            <i class="fas fa-eye"></i> View Artisan's Work
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Artisan 3 -->
+                <div class="artisan-card">
+                    <div class="artisan-image-container">
+                        <img src="https://www.jayakiri.com/uploads/images/GalleryThumbs/1245-9.jpg" alt="Srey Mom Keo - Pottery Artisan" class="artisan-image">
+                    </div>
+                    <div class="artisan-info">
+                        <h3 class="artisan-name">Srey Mom Keo</h3>
+                        <p class="artisan-location"><i class="fas fa-map-marker-alt"></i> Battambang, Cambodia</p>
+                        <p class="artisan-specialty">Specializes in: Pottery & Ceramics</p>
+                        <p class="artisan-description">Srey Mom creates beautiful traditional Khmer pottery using techniques that date back to the Angkor era. Each piece tells a story of Cambodia's rich cultural history.</p>
+                        
+                        <div class="artisan-products">
+                            <h4 class="products-title">Featured Products</h4>
+                            <div class="products-grid">
+                                <div class="product-mini">
+                                    <img src="https://i.pinimg.com/474x/8c/88/41/8c88415b544c68f24b4eac3a820f3819.jpg" alt="Ceramic Vase" class="product-mini-image">
+                                    <span class="product-mini-name">Ceramic Vase</span>
+                                </div>
+                                <div class="product-mini">
+                                    <img src="https://i.etsystatic.com/13989099/r/il/e4759d/2383783519/il_570xN.2383783519_2p83.jpg" alt="Decorative Plate" class="product-mini-image">
+                                    <span class="product-mini-name">Decorative Plate</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="view-work-btn">
+                            <i class="fas fa-eye"></i> View Artisan's Work
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Artisan 4 -->
+                <div class="artisan-card">
+                    <div class="artisan-image-container">
+                        <img src="https://i.ytimg.com/vi/17B8BIKluOo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBmfD2_n86WwXJa0Y-S3ii2zjWFVg" alt="Rithy Tan - Wood Carver" class="artisan-image">
+                    </div>
+                    <div class="artisan-info">
+                        <h3 class="artisan-name">Rithy Tan</h3>
+                        <p class="artisan-location"><i class="fas fa-map-marker-alt"></i> Kampot, Cambodia</p>
+                        <p class="artisan-specialty">Specializes in: Wood Carving</p>
+                        <p class="artisan-description">Rithy is renowned for his exquisite wood carvings that depict scenes from Khmer mythology and daily life. His work requires immense patience and precision.</p>
+                        
+                        <div class="artisan-products">
+                            <h4 class="products-title">Featured Products</h4>
+                            <div class="products-grid">
+                                <div class="product-mini">
+                                    <img src="https://i.pinimg.com/736x/8a/48/d8/8a48d8e92cceb8deb3ae01d7bb9a8f26.jpg" alt="Carved Panel" class="product-mini-image">
+                                    <span class="product-mini-name">Carved Panel</span>
+                                </div>
+                                <div class="product-mini">
+                                    <img src="https://i.pinimg.com/736x/9a/8d/cd/9a8dcdfee3f5a774f0f3c15f5114fa51.jpg" alt="Sculpture" class="product-mini-image">
+                                    <span class="product-mini-name">Mythological Sculpture</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="view-work-btn">
+                            <i class="fas fa-eye"></i> View Artisan's Work
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Khmer Heritage</h3>
+                    <p>We are dedicated to preserving and promoting traditional Cambodian craftsmanship by connecting artisans with global customers.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="Shop.html">Home</a>
+                    <a href="Shop.html">Shop</a>
+                    <a href="#">Collections</a>
+                    <a href="artisan.html">Artisans</a>
+                    <a href="About.html">About Us</a>
+                    <a href="#">Contact</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <a href="#">Shipping Information</a>
+                    <a href="#">Returns & Exchanges</a>
+                    <a href="#">Size Guide</a>
+                    <a href="#">FAQs</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for special offers and updates on new products.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Khmer Heritage. All rights reserved. | Traditional Cambodian Crafts Marketplace</p>
+            </div>
+        </footer>
+    </div>
+    
+    <div class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>Artisan information loaded successfully</span>
+    </div>
+    
+    <script>
+        // Simple notification system
+        function showNotification() {
+            const notification = document.querySelector('.notification');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            showNotification();
+            
+            // Add event listeners to view work buttons
+            const viewButtons = document.querySelectorAll('.view-work-btn');
+            viewButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const artisanName = button.closest('.artisan-card').querySelector('.artisan-name').textContent;
+                    window.location.href = 'Shop.html';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

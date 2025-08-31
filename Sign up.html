@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Sign Up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        /* Signup Container */
+        .signup-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrKFUBu-naUOOqe8HT1ZIoC_tRV2ZKkMPAgA&s');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .signup-container {
+            display: flex;
+            width: 900px;
+            height: 600px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            transform-origin: center;
+        }
+
+        /* Fashion Side */
+        .fashion-side {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fashion-side::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .fashion-side::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        .fashion-side h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            z-index: 1;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .fashion-side p {
+            font-size: 1rem;
+            margin-bottom: 30px;
+            text-align: center;
+            z-index: 1;
+            line-height: 1.6;
+            max-width: 80%;
+        }
+
+        .fashion-img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.2);
+            margin-bottom: 30px;
+            z-index: 1;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Signup Side */
+        .signup-side {
+            flex: 1;
+            background: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .signup-side h1 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #333;
+            position: relative;
+            font-weight: 600;
+        }
+
+        .signup-side h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+        }
+
+        /* Form Elements */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+
+        .name-fields {
+            display: flex;
+            gap: 15px;
+        }
+
+        .name-fields .input-group {
+            flex: 1;
+        }
+
+        .terms {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+
+        .terms input {
+            margin-right: 10px;
+        }
+
+        .terms a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .terms a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .signup-btn {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .social-signup {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .social-signup p {
+            color: #888;
+            margin-bottom: 15px;
+            position: relative;
+            width: 100%;
+            text-align: center;
+        }
+
+        .social-signup p::before,
+        .social-signup p::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: #ddd;
+        }
+
+        .social-signup p::before {
+            left: 0;
+        }
+
+        .social-signup p::after {
+            right: 0;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .facebook {
+            background: #3b5998;
+        }
+
+        .twitter {
+            background: #1da1f2;
+        }
+
+        .google {
+            background: #db4437;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .login-link a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #fff;
+            background-color: #ff4757;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .success-message {
+            color: #fff;
+            background-color: #2ed573;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: white;
+            z-index: 100;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            overflow-y: auto;
+        }
+
+        .dashboard.show {
+            opacity: 1;
+            display: block;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, #ca0c08 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .dashboard-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .welcome-section {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .welcome-message {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .welcome-subtext {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .dashboard-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            padding: 25px;
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .card-header {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #667eea;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header i {
+            font-size: 1.2rem;
+        }
+
+        .card-content {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .card-cta {
+            display: inline-block;
+            margin-top: 15px;
+            color: #d62708;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .card-cta:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .signup-container {
+                flex-direction: column;
+                width: 90%;
+                height: auto;
+                margin: 20px 0;
+            }
+            
+            .fashion-side {
+                padding: 30px 20px;
+            }
+            
+            .signup-side {
+                padding: 30px;
+            }
+            
+            .fashion-img {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .name-fields {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .dashboard-header {
+                padding: 15px 20px;
+            }
+            
+            .dashboard-content {
+                padding: 20px;
+            }
+            
+            .welcome-message {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .signup-side h1 {
+                font-size: 1.8rem;
+            }
+            
+            .welcome-message {
+                font-size: 1.8rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-wrapper">
+        <div class="signup-container" id="signupContainer">
+            <div class="fashion-side">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhRDnWQFtm_kd9mgSidW9GOXuyVbrrgvBfRA&s">
+                <h2>Join us</h2>
+                <p>Create an account to explore the latest fashion trends.</p>
+            </div>
+            <div class="signup-side">
+                <h1>Create Account</h1>
+                <form id="signupForm">
+                    <div class="error-message" id="errorBox"></div>
+                    <div class="success-message" id="successBox"></div>
+                    
+                    <div class="name-fields">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="firstName" placeholder="First Name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="lastName" placeholder="Last Name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                    </div>
+                    
+                    <div class="terms">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                    </div>
+                    
+                    <button type="submit" class="signup-btn" id="signupBtn">SIGN UP</button>
+                    
+                    <div class="social-signup">
+                        <p>Or sign up with</p>
+                        <div class="social-icons">
+                            <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="google"><i class="fab fa-google"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="login-link">
+                        Already have an account? <a href="login.html">Log in</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div class="dashboard" id="dashboard">
+        <div class="dashboard-header">
+            <h2>Fashion Dashboard</h2>
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+        <div class="dashboard-content">
+            <div class="welcome-section">
+                <h1 class="welcome-message" id="welcomeMessage">Welcome Back!</h1>
+                <p class="welcome-subtext">Your personalized fashion experience awaits. Discover new trends and manage your account.</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3 class="card-header"><i class="fas fa-tshirt"></i> New Arrivals</h3>
+                    <p class="card-content">Discover our latest fashion collections for the season. Updated daily with fresh styles.</p>
+                    <a href="#" class="card-cta">Browse Collection →</a>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3 class="card-header"><i class="fas fa-heart"></i> Your Favorites</h3>
+                    <p class="card-content">View and manage your saved items. Create wishlists for upcoming seasons.</p>
+                    <a href="#" class="card-cta">View Favorites →</a>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3 class="card-header"><i class="fas fa-magic"></i> Recommendations</h3>
+                    <p class="card-content">Items selected just for you based on your preferences and browsing history.</p>
+                    <a href="#" class="card-cta">See Recommendations →</a>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3 class="card-header"><i class="fas fa-history"></i> Order History</h3>
+                    <p class="card-content">Track your recent purchases, returns, and order status all in one place.</p>
+                    <a href="#" class="card-cta">View Orders →</a>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3 class="card-header"><i class="fas fa-percent"></i> Special Offers</h3>
+                    <p class="card-content">Exclusive discounts and promotions available only to members.</p>
+                    <a href="#" class="card-cta">View Offers →</a>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3 class="card-header"><i class="fas fa-cog"></i> Account Settings</h3>
+                    <p class="card-content">Update your profile information, preferences, and notification settings.</p>
+                    <a href="#" class="card-cta">Manage Account →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const signupForm = document.getElementById('signupForm');
+            const signupBtn = document.getElementById('signupBtn');
+            const errorBox = document.getElementById('errorBox');
+            const successBox = document.getElementById('successBox');
+            const dashboard = document.getElementById('dashboard');
+            const welcomeMessage = document.getElementById('welcomeMessage');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const signupContainer = document.getElementById('signupContainer');
+            const signupWrapper = document.querySelector('.signup-wrapper');
+            
+            // Form submission
+            signupForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const firstName = document.getElementById('firstName').value.trim();
+                const lastName = document.getElementById('lastName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const termsChecked = document.getElementById('terms').checked;
+                
+                // Reset messages
+                errorBox.style.display = 'none';
+                successBox.style.display = 'none';
+                
+                // Validate form
+                if (!firstName || !lastName || !email || !password || !confirmPassword) {
+                    showError('Please fill in all fields');
+                    return;
+                }
+                
+                if (!validateEmail(email)) {
+                    showError('Please enter a valid email address');
+                    return;
+                }
+                
+                if (password.length < 8) {
+                    showError('Password must be at least 8 characters long');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showError('Passwords do not match');
+                    return;
+                }
+                
+                if (!termsChecked) {
+                    showError('You must agree to the terms and conditions');
+                    return;
+                }
+                
+                // Form is valid - show loading state
+                signupBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+                signupBtn.disabled = true;
+                
+                // Simulate API call with delay
+                setTimeout(() => {
+                    // Show success message
+                    successBox.textContent = 'Account created successfully!';
+                    successBox.style.display = 'block';
+                    
+                    // Animate transition to dashboard
+                    setTimeout(() => {
+                        // Hide signup form with animation
+                        signupContainer.style.transform = 'scale(0.9)';
+                        signupContainer.style.opacity = '0';
+                        
+                        // Show dashboard after a delay
+                        setTimeout(() => {
+                            signupWrapper.style.display = 'none';
+                            dashboard.classList.add('show');
+                            
+                            // Set personalized welcome message
+                            welcomeMessage.textContent = `Welcome, ${firstName}!`;
+                            
+                            // Scroll to top
+                            window.scrollTo(0, 0);
+                        }, 300);
+                    }, 1000);
+                }, 1500);
+            });
+            
+            // Logout functionality
+            logoutBtn.addEventListener('click', function() {
+                // Hide dashboard with animation
+                dashboard.classList.remove('show');
+                
+                // Show signup form after a delay
+                setTimeout(() => {
+                    signupWrapper.style.display = 'flex';
+                    signupContainer.style.transform = 'scale(1)';
+                    signupContainer.style.opacity = '1';
+                    
+                    // Reset form
+                    signupForm.reset();
+                    signupBtn.innerHTML = 'SIGN UP';
+                    signupBtn.disabled = false;
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                }, 500);
+            });
+            
+            // Helper functions
+            function showError(message) {
+                errorBox.textContent = message;
+                errorBox.style.display = 'block';
+            }
+            
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            // Clear error when typing
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    errorBox.style.display = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

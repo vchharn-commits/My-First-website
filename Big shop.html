@@ -1,0 +1,1368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traditional Khmer Outfits & Crafts Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: url('https://www.mingliangtravel.com/wp-content/uploads/2016/10/Angkor_Wat.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #f5f5dc;
+        }
+        
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            min-height: 100vh;
+            width: 100%;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(139, 69, 19, 0.8);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f5f5dc;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2.2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #f5f5dc;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: #ffdab9;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 5px 15px;
+        }
+        
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: #f5f5dc;
+            padding: 8px;
+            width: 180px;
+            outline: none;
+        }
+        
+        .search-bar input::placeholder {
+            color: rgba(245, 245, 220, 0.7);
+        }
+        
+        .search-bar button {
+            background: transparent;
+            border: none;
+            color: #f5f5dc;
+            cursor: pointer;
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #8B4513;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .user-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: #f5f5dc;
+            border: 1px solid #f5f5dc;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .user-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .shop-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .shop-title {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            color: #f5f5dc;
+        }
+        
+        .category-filter {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #f5f5dc;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background: rgba(139, 69, 19, 0.8);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.5s, box-shadow 0.5s;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #8B4513;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            z-index: 10;
+        }
+        
+        .product-image-container {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #f5f5dc;
+        }
+        
+        .product-description {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            color: rgba(245, 245, 220, 0.8);
+            flex-grow: 1;
+        }
+        
+        .product-price-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #f5f5dc;
+        }
+        
+        .product-rating {
+            color: #FFD700;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background: #fff;
+            color: #8B4513;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: 0.5s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .add-to-cart:hover {
+            background: #8B4513;
+            color: #fff;
+        }
+        
+        .floating-element {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 70%;
+            right: 5%;
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 10%;
+            left: 20%;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px 0;
+        }
+        
+        .pagination-btn {
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #f5f5dc;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .pagination-btn.active, .pagination-btn:hover {
+            background: rgba(139, 69, 19, 0.8);
+        }
+        
+        footer {
+            padding: 50px 0 30px;
+            background: rgba(139, 69, 19, 0.8);
+            border-radius: 15px;
+            margin-top: 50px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding: 0 20px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #f5f5dc;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: rgba(245, 245, 220, 0.8);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #ffdab9;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            font-size: 1.5rem;
+            padding: 0;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-form input {
+            flex-grow: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+        
+        .newsletter-form button {
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(245, 245, 220, 0.3);
+            color: rgba(245, 245, 220, 0.7);
+        }
+        
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            color: #8B4513;
+        }
+        
+        .cart-modal h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #8B4513;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #8B4513;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .cart-item-details h4 {
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .quantity-btn:hover {
+            background: #8B4513;
+            color: white;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff0000;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+        
+        .cart-total {
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: right;
+            font-size: 1.2rem;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .checkout-btn:hover {
+            background: #6b3a10;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 20px;
+            color: #8B4513;
+        }
+        
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            color: #8B4513;
+            text-align: center;
+        }
+        
+        .payment-modal h2 {
+            margin-bottom: 20px;
+            color: #8B4513;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .payment-modal p {
+            margin: 10px 0;
+            color: #333;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 15px auto;
+            background: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #8B4513;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .fake-qr {
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            grid-template-rows: repeat(11, 1fr);
+            width: 180px;
+            height: 180px;
+            gap: 2px;
+        }
+        
+        .qr-cell {
+            background: #000;
+            border-radius: 2px;
+        }
+        
+        .qr-cell.white {
+            background: #fff;
+        }
+        
+        .payment-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .payment-option {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .payment-option.active {
+            background: #8B4513;
+            color: white;
+        }
+        
+        .done-btn {
+            padding: 12px 25px;
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .done-btn:hover {
+            background: #6b3a10;
+        }
+        
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: rgba(139, 69, 19, 0.9);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        @media (max-width: 992px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .header-right {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+            
+            .search-bar {
+                width: 100%;
+            }
+            
+            .search-bar input {
+                width: 100%;
+            }
+            
+            .user-actions {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .shop-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .category-filter {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-modal, .payment-modal {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.7rem;
+            }
+            
+            .shop-title {
+                font-size: 2rem;
+            }
+            
+            .product-image-container {
+                height: 220px;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .cart-item-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    
+    <div class="overlay">
+        <header>
+            <div class="logo">
+                <i class="fas fa-ankh"></i>
+                <span>Khmer Heritage</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="Shop.html">Home</a></li>
+                    <li><a href="#" class="active">Shop</a></li>
+                    <li><a href="#">Collections</a></li>
+                    <li><a href="artisan cambodia.html">Artisans</a></li>
+                    <li><a href="About.html">About</a></li>
+                    
+                </ul>
+            </nav>
+            <div class="header-right">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                    <button id="searchButton"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="user-actions">
+                    <a href="#" class="user-button"><i class="fas fa-user"></i> Account</a>
+                    <a href="Login.html" class="user-button"><i class="fas fa-sign-out-alt"></i> Log out</a>
+                </div>
+            </div>
+        </header>
+        
+        <div class="shop-container">
+            <div class="shop-header">
+                <h1 class="shop-title">Traditional Khmer Marketplace</h1>
+                <div class="category-filter">
+                    <button class="category-btn active">All Products</button>
+                    <button class="category-btn">Clothing</button>
+                    <button class="category-btn">Accessories</button>
+                    <button class="category-btn">Jewelry</button>
+                    <button class="category-btn">Home Decor</button>
+                    <button class="category-btn">Artworks</button>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <span class="product-badge">Popular</span>
+                    <div class="product-image-container">
+                        <img src="https://th.bing.com/th/id/OIP.-pYJASEVcM2fDDpjBaoFSQHaKP?w=208&h=288&c=7&r=0&o=5&dpr=1.3&pid=1.7">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Apsara Silk Dress</h3>
+                        <p class="product-description">Hand-woven traditional dress with vibrant silk, perfect for special occasions.</p>
+                        <div class="product-price-container">
+                            <p class="product-price">$120.00</p>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>(24)</span>
+                            </div>
+                        </div>
+                        <button class="add-to-cart" data-id="1" data-name="Apsara Silk Dress" data-price="120.00" data-image="https://i.pinimg.com/736x/05/17/1a/05171a8956420165c3cf1aa49952c1b3.jpg">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://th.bing.com/th/id/OIP.Sy9Ceq9KtE0Sz4T2A5uzhgHaJO?w=208&h=259&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Traditional Wedding Attire</h3>
+                        <p class="product-description">The production of silk is ascribed to generations of craft work which makes it a significant aspect of Cambodian heritage.</p>
+                        <div class="product-price-container">
+                            <p class="product-price">$189.99</p>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(18)</span>
+                            </div>
+                        </div>
+                        <button class="add-to-cart" data-id="2" data-name="Traditional Wedding Attire" data-price="189.99" data-image="https://i.pinimg.com/736x/8a/48/d8/8a48d8e92cceb8deb3ae01d7bb9a8f26.jpg">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <span class="product-badge">Sale</span>
+                    <div class="product-image-container">
+                        <img src="https://files.intocambodia.org/content/small/d3271358cb7325cb78341dc1fd82fb79.jpg">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Silk Scarf</h3>
+                        <p class="product-description">Traditional Cambodian silk with intricate patterns and vibrant colors.</p>
+                        <div class="product-price-container">
+                            <p class="product-price">$28.50</p>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>(32)</span>
+                            </div>
+                        </div>
+                        <button class="add-to-cart" data-id="3" data-name="Silk Scarf" data-price="28.50" data-image="https://i.pinimg.com/736x/4e/1f/f3/4e1ff3b4173d1fb4c0c7c0eef973d6de.jpg">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://i.pinimg.com/474x/8c/88/41/8c88415b544c68f24b4eac3a820f3819.jpg" alt="Sampot" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Sampot</h3>
+                        <p class="product-description">The sampot is the traditional garment of the Khmer, still popular among men and women of the lower class.</p>
+                        <div class="product-price-container">
+                            <p class="product-price">$42.99</p>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <i class="far fa-star"></i>
+                                <span>(15)</span>
+                            </div>
+                        </div>
+                        <button class="add-to-cart" data-id="4" data-name="Sampot" data-price="42.99" data-image="https://i.pinimg.com/474x/8c/88/41/8c88415b544c68f24b4eac3a820f3819.jpg">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                
+                
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <span class="product-badge">New</span>
+                    <div class="product-image-container">
+                        <img src="https://i.etsystatic.com/16198915/r/il/1dda83/6140848907/il_570xN.6140848907_edu9.jpg">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Apsara Costume Earrings</h3>
+                        <p class="product-description">Cambodia's wedding clothing. Traditional khmer dress accessories.</p>
+                        <div class="product-price-container">
+                            <p class="product-price">$38.75</p>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>(27)</span>
+                            </div>
+                        </div>
+                        <button class="add-to-cart" data-id="6" data-name="Apsara Costume Earrings" data-price="38.75" data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-aMfx1Qg54FQqhtjIxqy0kmkaJtQ9HLeCu_BcJJOnrEgn2Mg1b90vLhHxyyeWeb8bNIE&usqp=CAU">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://i.etsystatic.com/13989099/r/il/e4759d/2383783519/il_570xN.2383783519_2p83.jpg" alt="Khmer Silk Shawl" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Khmer Silk Shawl</h3>
+                        <p class="product-description">Elegant hand-woven silk shawl with traditional Khmer patterns.</p>
+                        <div class="product-price-container">
+                            <p class="product-price">$45.00</p>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>(21)</span>
+                            </div>
+                        </div>
+                        <button class="add-to-cart" data-id="7" data-name="Khmer Silk Shawl" data-price="45.00" data-image="https://i.pinimg.com/736x/6c/3c/c9/6c3cc9a5b3b802e2b5b39d5b3d5e5b5f.jpg">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <span class="product-badge">Best Seller</span>
+                    <div class="product-image-container">
+                                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGDcX9U6oUZ_lMsBe8_9Wui0X-uVleMi4M3A&s" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Khmer Silver Bracelet</h3>
+                        <p class="product-description">Handcrafted silver bracelet with traditional Angkor-inspired motifs.</p>
+                        <div class="product-price-container">
+                            <p class="product-price">$75.00</p>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(36)</span>
+                            </div>
+                        </div>
+                        <button class="add-to-cart" data-id="8" data-name="Khmer Silver Bracelet" data-price="75.00" data-image="https://i.pinimg.com/736x/3a/7a/7d/3a7a7d9b9b9b9b9b9b9b9b9b9b9b9b9.jpg">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <button class="pagination-btn active">1</button>
+                <button class="pagination-btn">2</button>
+                <button class="pagination-btn">3</button>
+                <button class="pagination-btn">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Khmer Heritage</h3>
+                    <p>We are dedicated to preserving and promoting traditional Cambodian craftsmanship by connecting artisans with global customers.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#">Home</a>
+                    <a href="#">Shop</a>
+                    <a href="#">Collections</a>
+                    <a href="artisan cambodia.html">Artisans</a>
+                    <a href="About.html">About Us</a>
+                    
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <a href="#">Shipping Information</a>
+                    <a href="#">Returns & Exchanges</a>
+                    <a href="#">Size Guide</a>
+                    <a href="#">FAQs</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for special offers and updates on new products.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Khmer Heritage. All rights reserved. | Traditional Cambodian Crafts Marketplace</p>
+            </div>
+        </footer>
+    </div>
+    
+    <div class="modal-overlay" id="modalOverlay"></div>
+    
+    <div class="cart-modal" id="cartModal">
+        <button class="close-modal" id="closeCartModal">&times;</button>
+        <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart" id="emptyCart">Your cart is empty</div>
+        </div>
+        <div class="cart-total" id="cartTotal">Total: $0.00</div>
+        <button class="checkout-btn" id="checkoutBtn"><i class="fas fa-lock"></i> Proceed to Checkout</button>
+    </div>
+    
+    <div class="payment-modal" id="paymentModal">
+        <button class="close-modal" id="closePaymentModal">&times;</button>
+        <h2><i class="fas fa-credit-card"></i> Payment</h2>
+        <p>Complete your purchase by scanning the QR code or selecting a payment method</p>
+        
+        <div class="qr-code">
+            <div class="fake-qr">
+                <!-- This is a simplified representation of a QR code pattern -->
+                <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                <div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell white"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                <div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                <div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                <div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                <div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell white"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                <div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                <div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell white"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+            </div>
+        </div>
+        
+        <div class="payment-options">
+            <div class="payment-option active">
+                <i class="fas fa-qrcode"></i> QR Code
+            </div>
+            <div class="payment-option">
+                <i class="fas fa-credit-card"></i> Card
+            </div>
+            <div class="payment-option">
+                <i class="fab fa-paypal"></i> PayPal
+            </div>
+        </div>
+        
+        <button class="done-btn" id="paymentDoneBtn"><i class="fas fa-check"></i> Done</button>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Product added to cart!</span>
+    </div>
+    
+    <script>
+        // Cart functionality
+        let cart = [];
+        const cartIcon = document.getElementById('cartIcon');
+        const cartModal = document.getElementById('cartModal');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeCartModal = document.getElementById('closeCartModal');
+        const cartItems = document.getElementById('cartItems');
+        const emptyCart = document.getElementById('emptyCart');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        const paymentModal = document.getElementById('paymentModal');
+        const closePaymentModal = document.getElementById('closePaymentModal');
+        const paymentDoneBtn = document.getElementById('paymentDoneBtn');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        
+        // Add to cart functionality
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const id = button.getAttribute('data-id');
+                const name = button.getAttribute('data-name');
+                const price = parseFloat(button.getAttribute('data-price'));
+                const image = button.getAttribute('data-image');
+                
+                // Check if product already in cart
+                const existingItem = cart.find(item => item.id === id);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id,
+                        name,
+                        price,
+                        image,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                showNotification(`${name} added to cart!`);
+            });
+        });
+        
+        // Update cart display
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+                checkoutBtn.style.display = 'none';
+                cartTotal.style.display = 'none';
+            } else {
+                emptyCart.style.display = 'none';
+                checkoutBtn.style.display = 'block';
+                cartTotal.style.display = 'block';
+                
+                // Clear current items
+                while (cartItems.firstChild) {
+                    if (cartItems.firstChild === emptyCart) {
+                        break;
+                    }
+                    cartItems.removeChild(cartItems.firstChild);
+                }
+                
+                // Add items to cart
+                let total = 0;
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-info">
+                            <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                            <div class="cart-item-details">
+                                <h4>${item.name}</h4>
+                                <p>$${item.price.toFixed(2)}</p>
+                            </div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                            <button class="remove-item" data-id="${item.id}">&times;</button>
+                        </div>
+                    `;
+                    
+                    cartItems.appendChild(cartItem);
+                });
+                
+                // Update total
+                cartTotal.textContent = `Total: $${total.toFixed(2)}`;
+                
+                // Add event listeners to quantity buttons
+                document.querySelectorAll('.quantity-btn.minus').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-id');
+                        const item = cart.find(item => item.id === id);
+                        if (item.quantity > 1) {
+                            item.quantity -= 1;
+                        } else {
+                            cart = cart.filter(item => item.id !== id);
+                        }
+                        updateCart();
+                    });
+                });
+                
+                document.querySelectorAll('.quantity-btn.plus').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-id');
+                        const item = cart.find(item => item.id === id);
+                        item.quantity += 1;
+                        updateCart();
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-id');
+                        cart = cart.filter(item => item.id !== id);
+                        updateCart();
+                    });
+                });
+            }
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Modal functionality
+        cartIcon.addEventListener('click', () => {
+            cartModal.style.display = 'block';
+            modalOverlay.style.display = 'block';
+        });
+        
+        closeCartModal.addEventListener('click', () => {
+            cartModal.style.display = 'none';
+            modalOverlay.style.display = 'none';
+        });
+        
+        checkoutBtn.addEventListener('click', () => {
+            cartModal.style.display = 'none';
+            paymentModal.style.display = 'block';
+        });
+        
+        closePaymentModal.addEventListener('click', () => {
+            paymentModal.style.display = 'none';
+            modalOverlay.style.display = 'none';
+        });
+        
+        paymentDoneBtn.addEventListener('click', () => {
+            paymentModal.style.display = 'none';
+            modalOverlay.style.display = 'none';
+            cart = [];
+            updateCart();
+            showNotification('Thank you for your purchase!');
+        });
+        
+        modalOverlay.addEventListener('click', () => {
+            cartModal.style.display = 'none';
+            paymentModal.style.display = 'none';
+            modalOverlay.style.display = 'none';
+        });
+        
+        // Category filter functionality
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                // In a real implementation, this would filter products
+                showNotification(`Showing ${button.textContent}`);
+            });
+        });
+        
+        // Search functionality
+        const searchButton = document.getElementById('searchButton');
+        const searchInput = document.getElementById('searchInput');
+        
+        searchButton.addEventListener('click', () => {
+            if (searchInput.value.trim() !== '') {
+                showNotification(`Searching for "${searchInput.value}"`);
+            }
+        });
+        
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && searchInput.value.trim() !== '') {
+                showNotification(`Searching for "${searchInput.value}"`);
+            }
+        });
+        
+        // Initialize cart
+        updateCart();
+    </script>
+</body>
+</html>
